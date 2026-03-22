@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: echo-server
+    runtime: go
+    buildCommand: go build -o echo-server .
+    startCommand: ./echo-server
+    envVars:
+      - key: PORT
+        value: 8080
+    healthCheckPath: /health
