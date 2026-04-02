@@ -38,7 +38,23 @@ func Handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Inject query params as response headers (same behaviour as echo handler).
+	// Echo request headers as X-Echo-* (same behaviour as echo handler).
+	for name, values := range r.Header {
+		lower := strings.ToLower(name)
+		if lower == "connection" || lower == "te" || lower == "trailers" ||
+			lower == "transfer-encoding" || lower == "upgrade" ||
+			lower == "proxy-authorization" || lower == "proxy-authenticate" {
+			continue
+		}
+		for _, v := range values {
+			w.Header().Add("X-Echo-"+name, v)
+		}
+	}
+	w.Header().Set("X-Echo-Method", r.Method)
+	w.Header().Set("X-Echo-Path", r.URL.Path)
+	w.Header().Set("X-Echo-Query", r.URL.RawQuery)
+
+	// Inject query params as response headers.
 	for k, vals := range r.URL.Query() {
 		w.Header().Set(k, strings.Join(vals, ", "))
 	}
