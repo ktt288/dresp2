@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/your-username/echo-server/internal/imagehandler"
+	"github.com/your-username/echo-server/imagehandler"
 )
 
 func Handler(w http.ResponseWriter, r *http.Request) {

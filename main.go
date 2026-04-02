@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/your-username/echo-server/internal/imagehandler"
+	"github.com/your-username/echo-server/imagehandler"
 )
 
 func main() {
