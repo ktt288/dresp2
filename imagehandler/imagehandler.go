@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"regexp"
 	"strconv"
+	"strings"
 )
 
 const maxDimension = 5000
@@ -35,6 +36,11 @@ func Handle(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		http.Error(w, "invalid image path: use /{width}x{height}.{jpg|png|webp}", http.StatusBadRequest)
 		return
+	}
+
+	// Inject query params as response headers (same behaviour as echo handler).
+	for k, vals := range r.URL.Query() {
+		w.Header().Set(k, strings.Join(vals, ", "))
 	}
 
 	img := generateCheckerboard(width, height)
