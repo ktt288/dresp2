@@ -62,7 +62,15 @@ func handleEcho(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// --- 3. Add metadata headers ---
+	// --- 3. Inject query params as response headers (except "status") ---
+	for k, vals := range r.URL.Query() {
+		if strings.ToLower(k) == "status" {
+			continue
+		}
+		w.Header().Set(k, strings.Join(vals, ", "))
+	}
+
+	// --- 4. Add metadata headers ---
 	w.Header().Set("X-Echo-Method", r.Method)
 	w.Header().Set("X-Echo-Path", r.URL.Path)
 	w.Header().Set("X-Echo-Query", r.URL.RawQuery)
