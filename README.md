@@ -12,7 +12,7 @@ Reflects request headers back as response headers, and lets you control the resp
 | Query param injection | Any query parameter (except `status`) is set directly as a response header |
 | Metadata headers | Method, path, query string, remote IP, protocol, and timestamp are echoed |
 | JSON body | Full request details are returned as a pretty-printed JSON body |
-| Image placeholder | `GET /{width}x{height}.{jpg\|png\|webp}` returns a checkerboard placeholder image |
+| Image placeholder | `GET /{width}x{height}.{jpg\|png}` returns a checkerboard placeholder image |
 | Health check | `GET /health` returns `{"status":"ok"}` |
 
 ## Usage
@@ -90,12 +90,12 @@ curl -i "http://localhost:8080/400x300.jpg?Cache-Control=max-age%3D3600"
 
 ### Image placeholder
 
-`/{width}x{height}.{jpg|png|webp}` にアクセスするとグレーのチェッカーボード画像が返されます。
+`/{width}x{height}.{jpg|png}` にアクセスするとグレーのチェッカーボード画像が返されます。
 
 | パラメータ | 説明 |
 |---|---|
 | `{width}`, `{height}` | ピクセル単位。1〜5000 の整数 |
-| `{format}` | `jpg` / `jpeg` → JPEG、`png` / `webp` → PNG |
+| `{format}` | `jpg` / `jpeg` → JPEG、`png` → PNG |
 
 ```bash
 # 1000×300 の JPEG
