@@ -7,12 +7,18 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/your-username/echo-server/internal/imagehandler"
 )
 
 func Handler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path == "/health" {
 		w.Header().Set("Content-Type", "application/json")
 		fmt.Fprintln(w, `{"status":"ok"}`)
+		return
+	}
+	if _, _, _, ok := imagehandler.ParsePath(r.URL.Path); ok {
+		imagehandler.Handle(w, r)
 		return
 	}
 	handleEcho(w, r)

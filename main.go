@@ -9,6 +9,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/your-username/echo-server/internal/imagehandler"
 )
 
 func main() {
@@ -18,8 +20,14 @@ func main() {
 	}
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/", handleEcho)
 	mux.HandleFunc("/health", handleHealth)
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if _, _, _, ok := imagehandler.ParsePath(r.URL.Path); ok {
+			imagehandler.Handle(w, r)
+			return
+		}
+		handleEcho(w, r)
+	})
 
 	log.Printf("echo-server listening on :%s", port)
 	if err := http.ListenAndServe(":"+port, mux); err != nil {
